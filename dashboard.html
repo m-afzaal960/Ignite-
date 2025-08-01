@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ignite E‑Invoicing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #4CAF50;
+            padding: 15px 30px;
+            color: white;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        /* Card Layout */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #4CAF50;
+        }
+        .card p {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div><strong>Ignite E‑Invoicing</strong></div>
+        <div>
+            <a href="{% url 'login' %}">Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2>Business Overview</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Profits</h3>
+                <p id="profits">$0.00</p>
+            </div>
+            <div class="card">
+                <h3>Earnings</h3>
+                <p id="earnings">$0.00</p>
+            </div>
+            <div class="card">
+                <h3>Loss</h3>
+                <p id="loss">$0.00</p>
+            </div>
+            <div class="card">
+                <h3>Pending Payments</h3>
+                <p id="pending">$0.00</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript to Fetch Shopify Data -->
+    <script>
+        function fetchShopifyData() {
+            fetch('/get-shopify-data/')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("profits").textContent = "$" + data.profits;
+                    document.getElementById("earnings").textContent = "$" + data.earnings;
+                    document.getElementById("loss").textContent = "$" + data.loss;
+                    document.getElementById("pending").textContent = "$" + data.pending;
+                })
+                .catch(error => console.error('Error fetching data:', error));
+        }
+
+        // Fetch immediately on page load
+        fetchShopifyData();
+
+        // Refresh every 60 seconds
+        setInterval(fetchShopifyData, 60000);
+    </script>
+
+</body>
+</html>
